@@ -26,7 +26,7 @@ function wav() {
   }
   return buf;
 }
-const micFile = join(tmpdir(), "guidyy-answer.wav");
+const micFile = join(tmpdir(), "showmenext-answer.wav");
 writeFileSync(micFile, wav());
 
 // A valid, tiny MP3 frame so <audio> really plays something.
@@ -38,7 +38,7 @@ const heard = [];
 const PAGE = `<!doctype html><meta charset="utf-8"><title>Voice</title>
 <form id="f"><label for="name">Full name</label><input id="name"><button type="button">Done</button></form>
 <script src="/sdk.js"></script>
-<script>window.guide = Guidyy.init({ tts: true, voice: { endpoint: "/v1", projectKey: "cd_pub_test", listen: true },
+<script>window.guide = ShowMeNext.init({ tts: true, voice: { endpoint: "/v1", projectKey: "cd_pub_test", listen: true },
   flows: [{ id: "f", title: "Fill", steps: [{ form: "#f" }] }] });</script>`;
 
 const server = createServer((req, res) => {
@@ -47,7 +47,7 @@ const server = createServer((req, res) => {
   req.on("end", () => {
     const raw = Buffer.concat(body);
     if (req.url === "/") return res.writeHead(200, { "content-type": "text/html" }).end(PAGE);
-    if (req.url === "/sdk.js") return res.writeHead(200, { "content-type": "text/javascript" }).end(readFileSync("dist/guidyy.global.js"));
+    if (req.url === "/sdk.js") return res.writeHead(200, { "content-type": "text/javascript" }).end(readFileSync("dist/showmenext.global.js"));
     if (req.url === "/v1/tts") {
       const { text, personal } = JSON.parse(raw.toString());
       spoken.push(text);

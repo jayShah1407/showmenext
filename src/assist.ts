@@ -6,7 +6,7 @@ import { pick, ui } from "./i18n";
 import type { ListenOptions, ListenResult } from "./listen";
 import type { AnswerBox, BubbleButton, Overlay } from "./overlay";
 import { buttonLabel, questionFor } from "./prompts";
-import type { FieldOptions, LocalizedText, GuidyyEvent } from "./types";
+import type { FieldOptions, LocalizedText, ShowMeNextEvent } from "./types";
 import type { Speaker } from "./voice";
 
 /**
@@ -30,9 +30,9 @@ export interface AssistHost {
   disableVoice(): void;
   /** Listen for one spoken answer (the browser's recognition, or the Cloud's). */
   listen(opts: ListenOptions): Promise<ListenResult>;
-  /** Listening timings from GuidyyOptions.speech. */
+  /** Listening timings from ShowMeNextOptions.speech. */
   speech?: { waitMs?: number; silenceMs?: number };
-  emit(event: GuidyyEvent): void;
+  emit(event: ShowMeNextEvent): void;
   stopButton(): BubbleButton;
   /**
    * While a question is open, push-to-talk transcripts go to `sink` instead of

@@ -9,11 +9,11 @@ import { canListen, listenOnce, Listener } from "./listen";
 import { Overlay, type BubbleButton } from "./overlay";
 import { isStaticPath, matchPath } from "./paths";
 import { buttonLabel, guideTextFor, questionFor } from "./prompts";
-import type { Flow, LocalizedText, GuidyyEvent, GuidyyOptions, RunMode, Step } from "./types";
+import type { Flow, LocalizedText, ShowMeNextEvent, ShowMeNextOptions, RunMode, Step } from "./types";
 import { Speaker } from "./voice";
 
-const STATE_KEY = "guidyy:run";
-const LANG_KEY = "guidyy:lang";
+const STATE_KEY = "showmenext:run";
+const LANG_KEY = "showmenext:lang";
 
 type Outcome = "next" | "stop";
 
@@ -62,8 +62,8 @@ function canDo(flow: Flow): boolean {
   return flow.steps.some((s) => s.action || s.form);
 }
 
-export class Guidyy {
-  private readonly opts: Required<Omit<GuidyyOptions, "onEvent" | "navigate" | "ai" | "knowledge" | "speech" | "voice">> & Pick<GuidyyOptions, "onEvent" | "navigate" | "ai" | "knowledge" | "speech" | "voice">;
+export class ShowMeNext {
+  private readonly opts: Required<Omit<ShowMeNextOptions, "onEvent" | "navigate" | "ai" | "knowledge" | "speech" | "voice">> & Pick<ShowMeNextOptions, "onEvent" | "navigate" | "ai" | "knowledge" | "speech" | "voice">;
   private overlay: Overlay | null = null;
   private readonly speaker: Speaker;
   private readonly cloudVoice?: CloudVoice;
@@ -78,7 +78,7 @@ export class Guidyy {
   private cancelAutoListen: (() => void) | null = null;
   private readonly cleanup: Array<() => void> = [];
 
-  constructor(options: GuidyyOptions) {
+  constructor(options: ShowMeNextOptions) {
     const language = options.language ?? "en";
     this.opts = {
       hotkey: " ",
@@ -137,7 +137,7 @@ export class Guidyy {
    */
   start(flowId: string, mode?: RunMode): void {
     const flow = this.opts.flows.find((f) => f.id === flowId);
-    if (!flow) throw new Error(`guidyy: no flow with id "${flowId}"`);
+    if (!flow) throw new Error(`showmenext: no flow with id "${flowId}"`);
     // Natural voices take a moment to make: ask for the flow's fixed sentences now.
     this.speaker.prefetch([
       ...(canDo(flow) && !mode ? [ui(this.lang, "modeQuestion")] : []),
@@ -445,7 +445,7 @@ export class Guidyy {
       this.emit({ type: "explain", ...base, source: "ai" });
       return answer;
     } catch (err) {
-      if (!signal?.aborted) console.warn("guidyy: AI answer failed", err);
+      if (!signal?.aborted) console.warn("showmenext: AI answer failed", err);
       this.emit({ type: "explain", ...base, source: "error" });
       return ui(this.lang, "aiError");
     }
@@ -639,11 +639,11 @@ export class Guidyy {
     );
   }
 
-  private emit(event: GuidyyEvent): void {
+  private emit(event: ShowMeNextEvent): void {
     try {
       this.opts.onEvent?.(event);
     } catch (err) {
-      console.error("guidyy: onEvent handler threw", err);
+      console.error("showmenext: onEvent handler threw", err);
     }
   }
 

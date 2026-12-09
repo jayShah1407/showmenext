@@ -1,7 +1,7 @@
-import { Guidyy } from "./engine";
-import type { GuidyyOptions } from "./types";
+import { ShowMeNext } from "./engine";
+import type { ShowMeNextOptions } from "./types";
 
-export { Guidyy };
+export { ShowMeNext };
 export { rankFlows, resolve } from "./intent";
 export { findNow, waitFor } from "./finder";
 export { matchPath } from "./paths";
@@ -16,8 +16,8 @@ export type {
   FieldOptions,
   Flow,
   LocalizedText,
-  GuidyyEvent,
-  GuidyyOptions,
+  ShowMeNextEvent,
+  ShowMeNextOptions,
   RunMode,
   Step,
   Target,
@@ -30,6 +30,6 @@ export type {
 } from "./types";
 
 /** Create and mount a guide in one call: `const guide = init({ flows })`. */
-export function init(options: GuidyyOptions): Guidyy {
-  return new Guidyy(options).mount();
+export function init(options: ShowMeNextOptions): ShowMeNext {
+  return new ShowMeNext(options).mount();
 }

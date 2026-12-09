@@ -10,7 +10,7 @@ import { readFile } from "node:fs/promises";
 const PORT = Number(process.env.PORT ?? 4500);
 
 const files = {
-  "/guidyy.global.js": ["dist/guidyy.global.js", "text/javascript"],
+  "/showmenext.global.js": ["dist/showmenext.global.js", "text/javascript"],
   "/kyc-flows.js": ["examples/bank-kyc/kyc-flows.js", "text/javascript"],
 };
 

@@ -2,7 +2,7 @@ import { isEcho, type ListenOptions, type ListenResult } from "./listen";
 import type { VoiceOptions } from "./types";
 
 /**
- * Natural voices from Guidyy Cloud (or your own server with the same API): the guide's
+ * Natural voices from ShowMeNext Cloud (or your own server with the same API): the guide's
  * words come back as audio from `${endpoint}/tts`, and, with `listen: true`, spoken answers are
  * recorded and transcribed at `${endpoint}/stt`. Any failure falls back to the browser's own
  * voice and recognition, and a refusal (no credits, bad key) turns the Cloud off for the session.

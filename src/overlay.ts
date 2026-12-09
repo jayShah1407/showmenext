@@ -58,7 +58,7 @@ interface Point {
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
- * Everything Guidyy draws. Lives in a shadow root so the host site's CSS can't
+ * Everything ShowMeNext draws. Lives in a shadow root so the host site's CSS can't
  * break it and ours can't leak out. One rAF loop keeps the spotlight, bubble
  * and cursor glued to the target element as the page scrolls or re-renders.
  */
@@ -100,7 +100,7 @@ export class Overlay {
     private readonly handlers: OverlayHandlers,
   ) {
     this.lang = lang;
-    this.host = h("div", { "data-guidyy-root": "", "data-theme": theme });
+    this.host = h("div", { "data-showmenext-root": "", "data-theme": theme });
     this.root = this.host.attachShadow({ mode: "open" });
 
     this.spot = h("div", { class: "spot" });
@@ -184,7 +184,7 @@ export class Overlay {
     this.host.remove();
   }
 
-  /** True when an event came from inside Guidyy's own UI. */
+  /** True when an event came from inside ShowMeNext's own UI. */
   owns(e: Event): boolean {
     return e.composedPath().includes(this.host);
   }

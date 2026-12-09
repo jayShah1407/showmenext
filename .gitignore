@@ -1,6 +1,6 @@
 node_modules/
 dist/
-dev-extension/guidyy.global.js
+dev-extension/showmenext.global.js
 *.tgz
 dev-extension/flows.js
 test/e2e-fail-*.png

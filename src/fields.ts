@@ -205,7 +205,7 @@ export function describeField(input: Element): FieldInfo {
   };
 }
 
-/** Is this a control Guidyy can fill? */
+/** Is this a control ShowMeNext can fill? */
 function isField(el: Element): boolean {
   const input = el as HTMLInputElement;
   if (input.disabled || input.readOnly) return false;

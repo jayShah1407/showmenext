@@ -37,9 +37,9 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); o
 .spot.on { opacity: 1; }
 .spot.on::after {
   content: ""; position: absolute; inset: -6px; border-radius: 14px;
-  border: 2px solid var(--accent); animation: guidyy-pulse 1.6s ease-out infinite;
+  border: 2px solid var(--accent); animation: showmenext-pulse 1.6s ease-out infinite;
 }
-@keyframes guidyy-pulse { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.12); } }
+@keyframes showmenext-pulse { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.12); } }
 
 /* The cursor element sits exactly on the point; .shape is shifted so its hotspot lands there. */
 .cursor {
@@ -55,8 +55,8 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); o
   position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%;
   border: 3px solid var(--accent); opacity: 0;
 }
-.cursor.tap .ring { animation: guidyy-tap .6s ease-out; }
-@keyframes guidyy-tap { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(2.2); } }
+.cursor.tap .ring { animation: showmenext-tap .6s ease-out; }
+@keyframes showmenext-tap { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(2.2); } }
 
 /* ---- shared controls ---- */
 input.field, .panel input, .bubble .answer input {
@@ -73,7 +73,7 @@ input.field, .panel input, .bubble .answer input {
   transition: background .15s ease, color .15s ease;
 }
 .mic:hover { background: var(--soft-hover); color: var(--fg); }
-.mic.live { background: #ef4444; color: #fff; animation: guidyy-orb 1s ease-in-out infinite; }
+.mic.live { background: #ef4444; color: #fff; animation: showmenext-orb 1s ease-in-out infinite; }
 
 button.icon {
   width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 8px; cursor: pointer;
@@ -113,7 +113,7 @@ button.b.primary:hover { filter: brightness(1.08); }
 .bubble .answer-hint[data-state="listening"] { color: #ef4444; font-weight: 600; }
 .bubble .answer-hint[data-state="listening"]::before {
   content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ef4444;
-  margin-right: 6px; vertical-align: 1px; animation: guidyy-orb 1s ease-in-out infinite;
+  margin-right: 6px; vertical-align: 1px; animation: showmenext-orb 1s ease-in-out infinite;
 }
 .bubble .answer-hint[data-state="problem"] { color: #d97706; }
 .bubble .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
@@ -138,8 +138,8 @@ button.b.primary:hover { filter: brightness(1.08); }
   box-shadow: var(--shadow); font-size: 14px;
   display: none;
 }
-.panel.on { display: block; animation: guidyy-in .18s ease-out; }
-@keyframes guidyy-in { from { opacity: 0; transform: translateY(6px); } }
+.panel.on { display: block; animation: showmenext-in .18s ease-out; }
+@keyframes showmenext-in { from { opacity: 0; transform: translateY(6px); } }
 .panel header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
 .panel h2 { font-size: 16px; margin: 0; font-weight: 700; color: var(--fg); }
 .panel .controls { display: flex; gap: 2px; align-items: center; }
@@ -173,9 +173,9 @@ button.b.primary:hover { filter: brightness(1.08); }
   box-shadow: 0 12px 36px rgba(0,0,0,.35);
 }
 .listening.on { display: flex; }
-.listening .orb { width: 32px; height: 32px; flex: none; border-radius: 50%; background: #ef4444; display: grid; place-items: center; animation: guidyy-orb 1s ease-in-out infinite; }
+.listening .orb { width: 32px; height: 32px; flex: none; border-radius: 50%; background: #ef4444; display: grid; place-items: center; animation: showmenext-orb 1s ease-in-out infinite; }
 .listening .orb .ico { width: 16px; height: 16px; }
-@keyframes guidyy-orb { 50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, .25); } }
+@keyframes showmenext-orb { 50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, .25); } }
 .listening .heard { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {

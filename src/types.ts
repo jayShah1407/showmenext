@@ -41,13 +41,13 @@ export interface Step extends FieldOptions {
   target?: Target;
   /**
    * Page this step lives on, e.g. "/student/teachers" or "/student/teachers/:id".
-   * If the user is elsewhere, Guidyy navigates there (static paths) or waits
+   * If the user is elsewhere, ShowMeNext navigates there (static paths) or waits
    * for them to arrive (paths with :params).
    */
   path?: string;
   /**
    * What the guide says and shows in the bubble. Optional for `action` and
-   * `form` steps: Guidyy writes it from the field's label ("Enter your email here").
+   * `form` steps: ShowMeNext writes it from the field's label ("Enter your email here").
    */
   say?: LocalizedText;
   /** Pre-recorded audio URL(s). Falls back to text-to-speech when missing. */
@@ -59,14 +59,14 @@ export interface Step extends FieldOptions {
   timeout?: number;
 
   /**
-   * In "do it with me" mode, Guidyy performs this on the target instead of
+   * In "do it with me" mode, ShowMeNext performs this on the target instead of
    * waiting for the user: "click" it, or "fill" it (text, select, radio or
    * checkbox; the question is generated from the field unless `ask` is given).
    * In "just show me" mode the step is shown like any other.
    */
   action?: "click" | "fill";
   /**
-   * A whole form: Guidyy finds every field in it, in order, asks for each value
+   * A whole form: ShowMeNext finds every field in it, in order, asks for each value
    * and fills it, then points at the submit button. Per-field tweaks go in `fields`.
    */
   form?: Target;
@@ -120,7 +120,7 @@ export type RunMode =
   /** Ask the user for values and click/fill on their behalf. */
   | "do";
 
-export type GuidyyEvent =
+export type ShowMeNextEvent =
   | { type: "flow:start"; flowId: string; mode: RunMode }
   | { type: "flow:end"; flowId: string; completed: boolean }
   | { type: "step:show"; flowId: string; index: number }
@@ -152,7 +152,7 @@ export interface ExplainRequest {
 }
 
 /**
- * Natural voices from Guidyy Cloud (Sarvam: Indian English and Indian languages),
+ * Natural voices from ShowMeNext Cloud (Sarvam: Indian English and Indian languages),
  * instead of the browser's own. Falls back to the browser's voice whenever the Cloud can't help.
  */
 export interface VoiceOptions {
@@ -177,16 +177,16 @@ export interface VoiceOptions {
 export interface AiOptions {
   /**
    * POST endpoint that takes an ExplainRequest and returns `{ answer }`.
-   * Either your own server (any model; see the README) or Guidyy Cloud.
+   * Either your own server (any model; see the README) or ShowMeNext Cloud.
    */
   endpoint?: string;
-  /** Guidyy Cloud project key (public, origin-restricted). Sent as a Bearer token. */
+  /** ShowMeNext Cloud project key (public, origin-restricted). Sent as a Bearer token. */
   projectKey?: string;
   /** Or answer in code instead of over HTTP. Takes precedence over `endpoint`. */
   answer?: (req: ExplainRequest) => Promise<string>;
 }
 
-export interface GuidyyOptions {
+export interface ShowMeNextOptions {
   flows: Flow[];
   /** Starting language code. Default "en". */
   language?: string;
@@ -221,7 +221,7 @@ export interface GuidyyOptions {
    * push for the smoothest result, e.g. (p) => router.push(p).
    */
   navigate?: (path: string) => void;
-  onEvent?: (event: GuidyyEvent) => void;
+  onEvent?: (event: ShowMeNextEvent) => void;
   /**
    * Answer users' questions ("what is KYC for?", "why do you need my PAN?")
    * with an AI model. Without it, only fields' own `why` text is used.

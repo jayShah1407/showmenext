@@ -1,8 +1,8 @@
-// Runs after guidyy.global.js (window.Guidyy) and flows.js (GUIDYY_FLOWS).
-Guidyy.init({
-  flows: globalThis.GUIDYY_FLOWS,
+// Runs after showmenext.global.js (window.ShowMeNext) and flows.js (SHOWMENEXT_FLOWS).
+ShowMeNext.init({
+  flows: globalThis.SHOWMENEXT_FLOWS,
   language: "en",
   languages: ["en", "hi"],
   color: "#0b5fd9",
-  onEvent: (e) => console.debug("[guidyy]", e),
+  onEvent: (e) => console.debug("[showmenext]", e),
 });

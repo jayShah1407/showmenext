@@ -1,12 +1,12 @@
-# Guidyy
+# ShowMeNext
 
-**This is the official SDK of the Guidyy project.** Install it as [`guidyy` on npm](https://www.npmjs.com/package/guidyy); the source is at [github.com/jayShah1407/guidyy](https://github.com/jayShah1407/guidyy).
+**This is the official SDK of the ShowMeNext project.** Install it as [`showmenext` on npm](https://www.npmjs.com/package/showmenext); the source is at [github.com/jayShah1407/showmenext](https://github.com/jayShah1407/showmenext).
 
 **An open-source AI cursor guide.** A live cursor walks your users through your product step by step, in their own language, using your recorded voice.
 
 - 🧭 **Shows, doesn't tell.** The cursor glides to each button, highlights it and waits for the user to click.
-- 🤝 **Or does it with them.** Say "I want to open an account", and Guidyy asks for each value by voice, reads it back, and fills the real form while the cursor shows where each value goes. You write one line per form, and Guidyy writes the questions from the fields.
-- 🗣️ **Ask by voice or text.** Hold <kbd>Space</kbd> and say "teacher kaise dhunde", or type "how do I book a class". Guidyy picks the right guide.
+- 🤝 **Or does it with them.** Say "I want to open an account", and ShowMeNext asks for each value by voice, reads it back, and fills the real form while the cursor shows where each value goes. You write one line per form, and ShowMeNext writes the questions from the fields.
+- 🗣️ **Ask by voice or text.** Hold <kbd>Space</kbd> and say "teacher kaise dhunde", or type "how do I book a class". ShowMeNext picks the right guide.
 - 🇮🇳 **India-first languages.** Works with English, Hindi and Hinglish out of the box, and the UI is also translated into Gujarati. Any language works for your own step text and recordings.
 - 🎙️ **Human voice.** Attach your own recordings per step and per language. Browser text-to-speech is the fallback.
 - 🔒 **Self-hosted, no backend.** Zero dependencies, about 30 KB gzipped, and nothing leaves the browser except the browser's own speech recognition.
@@ -15,11 +15,11 @@
 ## Install
 
 ```bash
-npm install guidyy
+npm install showmenext
 ```
 
 ```ts
-import { init } from "guidyy";
+import { init } from "showmenext";
 
 const guide = init({
   flows,                      // see below
@@ -35,8 +35,8 @@ const guide = init({
 Or with a script tag:
 
 ```html
-<script src="https://unpkg.com/guidyy"></script>
-<script>Guidyy.init({ flows: [...] });</script>
+<script src="https://unpkg.com/showmenext"></script>
+<script>ShowMeNext.init({ flows: [...] });</script>
 ```
 
 ### Cursor styles
@@ -86,17 +86,17 @@ const flows = [
 | Step field | Meaning |
 |---|---|
 | `target` | A CSS selector, `{ selector?, text?, index? }`, or an array of fallbacks. Leave it out for a centered message. |
-| `path` | The page for this step, e.g. `/pricing`, `/teachers/:id` or `/app/*`. Static paths are opened automatically. For paths with params, Guidyy waits for the user to get there. |
+| `path` | The page for this step, e.g. `/pricing`, `/teachers/:id` or `/app/*`. Static paths are opened automatically. For paths with params, ShowMeNext waits for the user to get there. |
 | `say` | Bubble text, as a string or `{ en, hi, … }`. |
 | `audio` | A recorded clip URL, as a string or `{ en, hi, … }`. Falls back to text-to-speech. |
 | `advance` | `"click"` (default with a target), `"next"` (default without one), `"input"` or `"auto"` (after `delay` ms). |
 | `timeout` | How long to wait for the target to appear, in ms. Default 8000. |
-| `action` | `"click"` or `"fill"`. In "do it with me" mode, Guidyy does this for the user. See below. |
+| `action` | `"click"` or `"fill"`. In "do it with me" mode, ShowMeNext does this for the user. See below. |
 | `form` | A whole form in one step. See below. |
 
 ## "Do it with me": forms in one line
 
-For complex forms like bank accounts, KYC or government portals, Guidyy can fill the form *with* the user. Point it at the form:
+For complex forms like bank accounts, KYC or government portals, ShowMeNext can fill the form *with* the user. Point it at the form:
 
 ```ts
 {
@@ -110,9 +110,9 @@ For complex forms like bank accounts, KYC or government portals, Guidyy can fill
 }
 ```
 
-When the flow starts, the user picks **Do it with me** or **Just show me**. Guidyy then goes through every field in page order and generates the question from its label, placeholder, `type`, `autocomplete` and `name`:
+When the flow starts, the user picks **Do it with me** or **Just show me**. ShowMeNext then goes through every field in page order and generates the question from its label, placeholder, `type`, `autocomplete` and `name`:
 
-| Field | Guidyy asks | Understands answers like |
+| Field | ShowMeNext asks | Understands answers like |
 |---|---|---|
 | `<label>Full name</label><input>` | "What's your full name?" | "jay shah" → `Jay Shah` |
 | `type="tel"`, or a label like "Mobile" | "What's your mobile number?" | "nine eight double two…", "ninety eight twenty five…", "नौ आठ…", "+91 98…" |
@@ -127,11 +127,11 @@ When the flow starts, the user picks **Do it with me** or **Just show me**. Guid
 
 Every spoken answer is read back for confirmation ("I heard: 98250 12345. Is that right?"). Typed answers go straight in. Values are filled the way a real user would type them, so React, Vue and Angular forms see them.
 
-Answers are checked before they're typed in. A mobile number with a digit missing, a PAN of the wrong shape, or a value that breaks the field's own `maxlength`, `pattern`, `min` or `max` is not filled. Guidyy says what was wrong ("A mobile number has 10 digits. I heard 9.") and asks again. After filling, if the site's own validation marks the field invalid, Guidyy reads out the site's error message and asks again.
+Answers are checked before they're typed in. A mobile number with a digit missing, a PAN of the wrong shape, or a value that breaks the field's own `maxlength`, `pattern`, `min` or `max` is not filled. ShowMeNext says what was wrong ("A mobile number has 10 digits. I heard 9.") and asks again. After filling, if the site's own validation marks the field invalid, ShowMeNext reads out the site's error message and asks again.
 
 **Safety rules (always on):**
-- **Passwords, OTPs, PINs, CVV, card and Aadhaar numbers are never listened to or filled.** Guidyy points at the field and asks the user to type it themselves. Detection uses `type`, `autocomplete` and labels. Mark any other field with `sensitive: true`.
-- **Submit buttons are pressed by the user.** Guidyy says "Please check everything, then press “Open account” yourself" and waits. Nothing is ever submitted for them. Override this per step with `confirm: "auto"` only for non-final buttons like "Next".
+- **Passwords, OTPs, PINs, CVV, card and Aadhaar numbers are never listened to or filled.** ShowMeNext points at the field and asks the user to type it themselves. Detection uses `type`, `autocomplete` and labels. Mark any other field with `sensitive: true`.
+- **Submit buttons are pressed by the user.** ShowMeNext says "Please check everything, then press “Open account” yourself" and waits. Nothing is ever submitted for them. Override this per step with `confirm: "auto"` only for non-final buttons like "Next".
 
 Tweak individual fields with `fields`, keyed by CSS selector:
 
@@ -148,10 +148,10 @@ The same options (`ask`, `value`, `sensitive`, `optional`) also work on a single
 
 ## "Why is this needed?": answers from your knowledge, spoken
 
-Users stop on complex forms because they don't know *why* something is asked ("Why do you need my PAN?", "Is it safe to give Aadhaar?"). With Guidyy:
+Users stop on complex forms because they don't know *why* something is asked ("Why do you need my PAN?", "Is it safe to give Aadhaar?"). With ShowMeNext:
 
 - every question bubble has a **Why is this needed?** button, and
-- users can just *ask* instead of answering, by voice or typing ("PAN kyu chahiye?"). Guidyy explains, speaks the answer, then repeats the question so the form carries on.
+- users can just *ask* instead of answering, by voice or typing ("PAN kyu chahiye?"). ShowMeNext explains, speaks the answer, then repeats the question so the form carries on.
 - In the help panel, "what is KYC for?" gets an answer, while "how do I do KYC?" starts the guide.
 
 Answers come from, in order:
@@ -169,11 +169,11 @@ Answers come from, in order:
 
 ### Option A: your own endpoint, any AI model
 
-`ai.endpoint` receives a `POST` with an `ExplainRequest` as JSON and must reply `{ "answer": "…" }`. Any non-2xx status, or no `answer`, makes Guidyy tell the user politely that answers are unavailable. Keep answers to one to three plain sentences in the requested `lang`, because they are read aloud.
+`ai.endpoint` receives a `POST` with an `ExplainRequest` as JSON and must reply `{ "answer": "…" }`. Any non-2xx status, or no `answer`, makes ShowMeNext tell the user politely that answers are unavailable. Keep answers to one to three plain sentences in the requested `lang`, because they are read aloud.
 
 ```ts
 // Express, with whichever model you use. Keep your API key on the server.
-import type { ExplainRequest } from "guidyy";
+import type { ExplainRequest } from "showmenext";
 
 app.post("/api/explain", express.json(), async (req, res) => {
   const q = req.body as ExplainRequest;
@@ -185,22 +185,22 @@ app.post("/api/explain", express.json(), async (req, res) => {
 
 Or answer in the browser without HTTP: `ai: { answer: async (req) => "…" }`.
 
-### Option B: Guidyy Cloud (hosted, early access)
+### Option B: ShowMeNext Cloud (hosted, early access)
 
 ```ts
-init({ flows, ai: { endpoint: "https://<guidyy cloud>/v1/explain", projectKey: "cd_pub_…" } })
+init({ flows, ai: { endpoint: "https://<showmenext cloud>/v1/explain", projectKey: "cd_pub_…" } })
 ```
 
 **Getting a project key.** The Cloud is invite-only during early access:
 
-1. Show your interest on the Guidyy early-access page.
+1. Show your interest on the ShowMeNext early-access page.
 2. We'll send you a personal invite link.
 3. Open it and enter the 6-digit code we email you. Your dashboard opens.
 4. Create a project for your website. It comes with a publishable key (`cd_pub_…`) to paste into `init()`, and you can create more keys there.
 
 The Cloud provides tuned, prompt-cached answers for Indian forms (KYC, PAN, Aadhaar and more) in Indian languages, without running a backend. Project keys are public and work only from your allowed origins. Each project gets a free allowance before billing. Self-hosted deployments for banks and other regulated companies are available on request.
 
-## Natural voices (Guidyy Cloud)
+## Natural voices (ShowMeNext Cloud)
 
 The browser's own voice sounds robotic, and Firefox can't listen at all. With the Cloud, the guide speaks with natural Indian voices (Sarvam), and can also transcribe spoken answers:
 
@@ -208,7 +208,7 @@ The browser's own voice sounds robotic, and Firefox can't listen at all. With th
 init({
   flows,
   voice: {
-    endpoint: "https://<guidyy cloud>/v1",
+    endpoint: "https://<showmenext cloud>/v1",
     projectKey: "cd_pub_…",
     listen: true,   // optional: transcribe answers in the Cloud too (works in Firefox)
   },

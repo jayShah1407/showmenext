@@ -4,7 +4,7 @@
 
 const NAV = (href) => `aside a[href="${href}"]`;
 
-globalThis.GUIDYY_FLOWS = [
+globalThis.SHOWMENEXT_FLOWS = [
   {
     id: "find-teacher",
     title: { en: "Find a teacher", hi: "टीचर कैसे ढूंढें" },

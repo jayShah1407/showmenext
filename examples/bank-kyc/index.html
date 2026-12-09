@@ -93,7 +93,7 @@
   </style>
 </head>
 <body>
-  <div class="demo-banner">Demo site for testing Guidyy. Bharat Demo Bank is fictional. Don't enter real personal details.</div>
+  <div class="demo-banner">Demo site for testing ShowMeNext. Bharat Demo Bank is fictional. Don't enter real personal details.</div>
   <header class="top">
     <div class="bar">
       <a class="brand" href="/"><span class="mark">B</span> Bharat Demo Bank</a>
@@ -326,24 +326,24 @@
     render();
   </script>
 
-  <!-- Guidyy: the only lines a bank adds. -->
-  <script src="/guidyy.global.js"></script>
+  <!-- ShowMeNext: the only lines a bank adds. -->
+  <script src="/showmenext.global.js"></script>
   <script src="/kyc-flows.js"></script>
   <script>
     const params = new URLSearchParams(location.search);
-    window.guide = Guidyy.init({
-      flows: GUIDYY_FLOWS,
-      knowledge: GUIDYY_BANK_KNOWLEDGE,
+    window.guide = ShowMeNext.init({
+      flows: SHOWMENEXT_FLOWS,
+      knowledge: SHOWMENEXT_BANK_KNOWLEDGE,
       language: "en",
       languages: ["en", "hi", "gu"],
       color: "#1356c4",
       tts: !params.has("quiet"),
       // Default: the bank's own backend answers (key stays on its server).
-      // ?cloud: use hosted Guidyy Cloud with a public project key instead.
+      // ?cloud: use hosted ShowMeNext Cloud with a public project key instead.
       ai: params.has("cloud")
         ? { endpoint: "http://localhost:4600/v1/explain", projectKey: "cd_pub_demo_bharat_bank" }
         : { endpoint: "/api/explain" },
-      onEvent: (e) => console.debug("[guidyy]", e),
+      onEvent: (e) => console.debug("[showmenext]", e),
     });
   </script>
 </body>

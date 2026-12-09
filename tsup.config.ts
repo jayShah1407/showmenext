@@ -10,10 +10,10 @@ export default defineConfig([
     target: "es2020",
   },
   {
-    // <script> tag / CDN / dev extension: exposes window.Guidyy.
-    entry: { "guidyy": "src/index.ts" },
+    // <script> tag / CDN / dev extension: exposes window.ShowMeNext.
+    entry: { "showmenext": "src/index.ts" },
     format: ["iife"],
-    globalName: "Guidyy",
+    globalName: "ShowMeNext",
     minify: true,
     target: "es2020",
   },
