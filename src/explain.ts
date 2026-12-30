@@ -1,6 +1,7 @@
 import type { FieldInfo } from "./fields";
 import { pick } from "./i18n";
 import type { AiOptions, ExplainRequest, Flow, LocalizedText } from "./types";
+import { cloudHeaders } from "./visit";
 
 // Word lists, not regex \b: JavaScript's \b only knows ASCII letters, so it
 // never matches around Hindi or Gujarati words.
@@ -75,7 +76,7 @@ export async function callAi(ai: AiOptions, req: ExplainRequest, signal?: AbortS
       method: "POST",
       headers: {
         "content-type": "application/json",
-        ...(ai.projectKey ? { authorization: `Bearer ${ai.projectKey}` } : {}),
+        ...cloudHeaders(ai.projectKey),
       },
       body: JSON.stringify(req),
       signal: timeout.signal,

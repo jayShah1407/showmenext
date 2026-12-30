@@ -1,11 +1,12 @@
 import { isEcho, type ListenOptions, type ListenResult } from "./listen";
 import type { VoiceOptions } from "./types";
+import { cloudHeaders } from "./visit";
 
 /**
  * Natural voices from ShowMeNext Cloud (or your own server with the same API): the guide's
  * words come back as audio from `${endpoint}/tts`, and, with `listen: true`, spoken answers are
  * recorded and transcribed at `${endpoint}/stt`. Any failure falls back to the browser's own
- * voice and recognition, and a refusal (no credits, bad key) turns the Cloud off for the session.
+ * voice and recognition, and a refusal (no tokens, a visit past its limit, bad key) turns the Cloud off for the session.
  */
 export class CloudVoice {
   /** Set after a refusal: stop asking for the rest of the session. */
@@ -23,11 +24,11 @@ export class CloudVoice {
   }
 
   private headers(): Record<string, string> {
-    return this.opts.projectKey ? { authorization: `Bearer ${this.opts.projectKey}` } : {};
+    return cloudHeaders(this.opts.projectKey);
   }
 
   private refused(status: number): void {
-    // 401/403: bad key or origin; 402: no credits or a free plan; 503: not set up. Retrying won't help.
+    // 401/403: bad key or origin; 402: no tokens left, or this visit passed its limit; 503: not set up. Retrying won't help.
     if ([401, 402, 403, 503].includes(status)) this.off = true;
   }
 

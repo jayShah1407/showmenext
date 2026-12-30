@@ -198,7 +198,7 @@ init({ flows, ai: { endpoint: "https://<showmenext cloud>/v1/explain", projectKe
 3. Open it and enter the 6-digit code we email you. Your dashboard opens.
 4. Create a project for your website. It comes with a publishable key (`cd_pub_…`) to paste into `init()`, and you can create more keys there.
 
-The Cloud provides tuned, prompt-cached answers for Indian forms (KYC, PAN, Aadhaar and more) in Indian languages, without running a backend. Project keys are public and work only from your allowed origins. Each project gets a free allowance before billing. Self-hosted deployments for banks and other regulated companies are available on request.
+The Cloud provides tuned, prompt-cached answers for Indian forms (KYC, PAN, Aadhaar and more) in Indian languages, without running a backend. Project keys are public and work only from your allowed origins. Usage is paid in tokens (1 token = ₹0.01), with free tokens every month, and each key limits how much one visit may use. See the [docs](https://showmenext.vercel.app/docs#pricing). Self-hosted deployments for banks and other regulated companies are available on request.
 
 ## Natural voices (ShowMeNext Cloud)
 
@@ -218,7 +218,7 @@ init({
 - **Your recordings come first.** A step's own `audio` always plays; the Cloud voice is used for everything else.
 - **Read-backs stay in the browser.** "I heard: 98250 12345. Is that right?" is always spoken by the browser, so what the user said or typed isn't sent to the Cloud for speech.
 - **With `listen: true`, the spoken answer is recorded** (ended by a pause), sent to the Cloud, transcribed and not stored. Without it, the browser's recognition is used.
-- **Nothing breaks without it.** If the Cloud can't help (no credits, offline, unsupported language), the guide falls back to the browser's voice and recognition.
+- **Nothing breaks without it.** If the Cloud can't help (no tokens left, the visit passed its limit, offline, unsupported language), the guide falls back to the browser's voice and recognition.
 
 ## API
 
